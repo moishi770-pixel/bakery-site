@@ -21,7 +21,9 @@ select { display: block; width: 100%; padding: 12px; margin: 8px 0; border: 1px 
 body { font-size: 18px; line-height: 1.6; }
 h1 { font-size: 32px; }
 h2 { font-size: 24px; }
-</style>
+.gallery { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.gallery img { width: 100%; height: 200px; object-fit: cover; }
+.float { position: fixed; bottom: 20px; left: 20px; background: #25d366; color: white; border-radius: 30px; }</style>
 <header>
   <h1>המאפייה של דוד</h1>
   <p>לחמים טריים כל בוקר</p>
@@ -35,27 +37,50 @@ h2 { font-size: 24px; }
   <li><span>עוגות</span><span>45 ₪</span></li>
 </ul>
   </section>
+  <section>
+  <h2>מהתנור שלנו</h2>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=400" alt="מאפים">
+    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400" alt="קרואסונים">
+    <img src="https://images.unsplash.com/photo-1517433367423-c7e5b0f35086?w=400" alt="עוגות">
+  </div>
+</section>
 </main>
 <section>
   <h2>הזמנה מהירה</h2>
   <input placeholder="השם שלך">
   <input placeholder="מספר טלפון">
   <select id="product">
-  <option>חלה לשבת - 25 ₪</option>
-  <option>לחם מחמצת - 32 ₪</option>
-  <option>עוגות - 45 ₪</option>
+  <option value="25">חלה לשבת - 25 ₪</option>
+  <option value="32">לחם מחמצת - 32 ₪</option>
+  <option value="45">עוגות - 45 ₪</option>
 </select>
+<input id="qty" type="number" value="1" min="1" max="20">
   <button>שלח הזמנה</button>
+</section>
+<section>
+  <h2>שעות פתיחה</h2>
+  <p>ראשון עד חמישי: 07:00–19:00</p>
+  <p>שישי: 07:00–14:00</p>
+  <p>רחוב הרצל 12, ירושלים</p>
+  <a href="https://www.google.com/maps/search/?api=1&query=Herzl+12+Jerusalem" target="_blank">נווט אלינו</a>
 </section>
 <footer>
   <p>פתוח ראשון עד שישי</p>
   <a href="tel:0501234567">התקשר להזמנה</a>
 </footer>
+<a class="float" href="https://wa.me/972501234567" target="_blank">וואטסאפ</a>
 <script>
   document.querySelector('button').onclick = function() {
     var name = document.querySelector('input').value;
-    var product = document.getElementById('product').value;
-    var text = 'שלום, אני ' + name + ', רוצה להזמין: ' + product;
+    if (name === '') {
+      alert('נא למלא שם');
+      return;
+    }
+    var price = document.getElementById('product').value;
+    var qty = document.getElementById('qty').value;
+    var total = price * qty;
+    var text = 'שלום, אני ' + name + ', רוצה להזמין כמות ' + qty + ', סכום כולל ' + total + ' שח';
     window.open('https://wa.me/972501234567?text=' + encodeURIComponent(text));
   };
 </script>
