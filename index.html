@@ -1,0 +1,46 @@
+<html lang="he" dir="rtl"></html>
+<style>
+  body { background: #fff8ee; font-family: Arial; }
+  header { background: #8b4513; color: white; padding: 20px; }
+  h1 { margin: 0; }
+  a { background: #8b4513; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; display: inline-block; }
+img { max-width: 100%; height: auto; border-radius: 12px; }
+main { max-width: 800px; margin: auto; padding: 20px; }img { max-width: 100%; height: auto; border-radius: 12px; }
+main { max-width: 800px; margin: auto; padding: 20px; }img { max-width: 100%; height: auto; border-radius: 12px; }
+main { max-width: 800px; margin: auto; padding: 20px; }
+input { display: block; width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
+button { background: #8b4513; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+</style>
+<header>
+  <h1>המאפייה של דוד</h1>
+  <p>לחמים טריים כל בוקר</p>
+</header>
+<main>
+    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800" alt="לחמים טריים">
+  <section>
+    <h2>מה אנחנו מוכרים</h2>
+    <ul>
+      <li>חלה לשבת</li>
+      <li>לחם מחמצת</li>
+      <li>עוגות</li>
+    </ul>
+  </section>
+</main>
+<section>
+  <h2>הזמנה מהירה</h2>
+  <input placeholder="השם שלך">
+  <input placeholder="מספר טלפון">
+  <button>שלח הזמנה</button>
+</section>
+<footer>
+  <p>פתוח ראשון עד שישי</p>
+  <a href="tel:0501234567">התקשר להזמנה</a>
+</footer>
+<script>
+  document.querySelector('button').onclick = function() {
+    var name = document.querySelector('input').value;
+    var text = 'שלום, אני ' + name + ', רוצה להזמין חלה לשבת';
+    window.open('https://wa.me/972501234567?text=' + encodeURIComponent(text));
+  };
+</script>
+</html>
