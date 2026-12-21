@@ -2,28 +2,8 @@
 <head>
   <title>המאפייה של דוד | לחמים טריים</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
 </head>
-<style>
-  body { background: #fff8ee; font-family: Arial; }
-  header { background: #8b4513; color: white; padding: 20px; }
-  h1 { margin: 0; }
-  a { background: #8b4513; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; display: inline-block; }
-img { max-width: 100%; height: auto; border-radius: 12px; }
-main { max-width: 800px; margin: auto; padding: 20px; }img { max-width: 100%; height: auto; border-radius: 12px; }
-main { max-width: 800px; margin: auto; padding: 20px; }img { max-width: 100%; height: auto; border-radius: 12px; }
-main { max-width: 800px; margin: auto; padding: 20px; }
-input { display: block; width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
-button { background: #8b4513; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
-li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e5d5c0; }
-ul { list-style: none; padding: 0; }
-
-select { display: block; width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
-body { font-size: 18px; line-height: 1.6; }
-h1 { font-size: 32px; }
-h2 { font-size: 24px; }
-.gallery { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-.gallery img { width: 100%; height: 200px; object-fit: cover; }
-.float { position: fixed; bottom: 20px; left: 20px; background: #25d366; color: white; border-radius: 30px; }</style>
 <header>
   <h1>המאפייה של דוד</h1>
   <p>לחמים טריים כל בוקר</p>
@@ -70,18 +50,5 @@ h2 { font-size: 24px; }
   <a href="tel:0501234567">התקשר להזמנה</a>
 </footer>
 <a class="float" href="https://wa.me/972501234567" target="_blank">וואטסאפ</a>
-<script>
-  document.querySelector('button').onclick = function() {
-    var name = document.querySelector('input').value;
-    if (name === '') {
-      alert('נא למלא שם');
-      return;
-    }
-    var price = document.getElementById('product').value;
-    var qty = document.getElementById('qty').value;
-    var total = price * qty;
-    var text = 'שלום, אני ' + name + ', רוצה להזמין כמות ' + qty + ', סכום כולל ' + total + ' שח';
-    window.open('https://wa.me/972501234567?text=' + encodeURIComponent(text));
-  };
-</script>
+  <script src="script.js"></script>
 </html>
